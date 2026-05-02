@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karina Puente | Robotics Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f5f2ec;
+    --accent: #c84b2f;
+    --accent2: #2a5f8f;
+    --muted: #7a7468;
+    --rule: #d6d0c6;
+    --card: #edeae2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+  }
+  .hero-left {
+    padding: 6rem 4rem 4rem 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+    border-right: 1px solid var(--rule);
+  }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent2);
+  }
+  .hero-bio {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-bio strong { color: var(--ink); font-weight: 500; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1px solid;
+  }
+  .btn-primary {
+    background: var(--ink); color: var(--paper); border-color: var(--ink);
+  }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+  .btn-secondary {
+    background: transparent; color: var(--ink); border-color: var(--rule);
+  }
+  .btn-secondary:hover { border-color: var(--ink); }
+
+  .hero-right {
+    padding: 6rem 4rem 4rem 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+    gap: 2rem;
+  }
+  .stat-block { border-left: 2px solid var(--accent); padding-left: 1.5rem; }
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; border-top: 1px solid var(--rule); }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+  }
+
+  /* EXPERIENCE */
+  .exp-grid { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 2rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .exp-item:first-child { border-top: 1px solid var(--rule); }
+  .exp-meta { padding-top: 0.2rem; }
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .exp-org {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .exp-loc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+  .exp-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+  }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .exp-bullets li {
+    font-size: 0.9rem;
+    color: #3a3830;
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+    top: 0.15rem;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .project-card {
+    background: var(--paper);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .project-card:hover { background: var(--card); }
+  .project-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.75rem;
+  }
+  .project-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .project-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+  .project-stack {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .project-link {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+  }
+
+  /* PUBLICATIONS */
+  .pub-list { display: flex; flex-direction: column; gap: 0; }
+  .pub-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .pub-item:first-child { border-top: 1px solid var(--rule); }
+  .pub-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.5rem;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .pub-badge.review { background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; }
+  .pub-badge.published { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+  .pub-badge.workshop { background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; }
+  .pub-title { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.3rem; line-height: 1.5; }
+  .pub-venue {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .skill-item {
+    background: var(--paper);
+    padding: 1.5rem;
+  }
+  .skill-category {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .skill-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.3rem;
+  }
+  .skill-list li { font-size: 0.85rem; color: var(--ink); }
+
+  /* AWARDS */
+  .awards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .award-item {
+    padding: 1.25rem 1.5rem;
+    background: var(--card);
+    border-left: 2px solid var(--accent2);
+    font-size: 0.85rem;
+  }
+
+  /* CONTACT */
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .contact-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .contact-heading em { font-style: italic; color: var(--accent); }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none; color: var(--ink);
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--rule);
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-link-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .contact-link-value { font-size: 0.85rem; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--rule);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag { animation: fadeUp 0.6s ease both; }
+  .hero-name { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-bio { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-ctas { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-right .stat-block:nth-child(1) { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-right .stat-block:nth-child(2) { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-right .stat-block:nth-child(3) { animation: fadeUp 0.6s 0.4s ease both; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 6rem 1.5rem 2rem; border-right: none; border-bottom: 1px solid var(--rule); }
+    .hero-right { padding: 2rem 1.5rem; flex-direction: row; flex-wrap: wrap; gap: 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .awards-grid { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Karina Puente</span>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="border-top:none; padding:0;">
+  <div class="hero-left">
+    <p class="hero-tag">Robotics PhD Researcher · Oregon State University</p>
+    <h1 class="hero-name">Karina<br><em>Puente</em></h1>
+    <p class="hero-bio">
+      Building robots that work in the <strong>real world</strong> — from soft grippers with tactile sensing to autonomous underwater manipulation. My research sits at the intersection of <strong>physical systems, human-robot interaction, and field deployment</strong>. NSF I-Corps alumni. GEM Fellow.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-primary">Get in touch</a>
+      <a href="#projects" class="btn btn-secondary">View projects</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-block">
+      <div class="stat-number">30+</div>
+      <div class="stat-label">Underwater manipulation experiments</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-number">40</div>
+      <div class="stat-label">Human-subject study participants</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-number">20+</div>
+      <div class="stat-label">Customer discovery interviews (NSF I-Corps)</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Experience</h2>
+  </div>
+  <div class="exp-grid">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">Sep 2022 – Present</div>
+        <div class="exp-org">Intelligent Machines and Materials Lab</div>
+        <div class="exp-loc">Oregon State University</div>
+      </div>
+      <div>
+        <div class="exp-title">Research Assistant</div>
+        <ul class="exp-bullets">
+          <li>Designed soft robotic grippers with integrated tactile sensing and evaluated performance across 30+ underwater manipulation experiments on physical hardware.</li>
+          <li>Led design and execution of human-subject studies (N=40) comparing visualization strategies for actuation and feedback signals, measuring impacts on task accuracy and completion time.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">April 2026</div>
+        <div class="exp-org">National Science Foundation</div>
+        <div class="exp-loc">UC Berkeley (Regional)</div>
+      </div>
+      <div>
+        <div class="exp-title">NSF I-Corps Regional — Team Member</div>
+        <ul class="exp-bullets">
+          <li>Conducted 20+ customer discovery interviews with subsea operators and engineers to validate problem assumptions and reshape technical priorities.</li>
+          <li>Used customer discovery insights to reassess technical priorities and guide practical system development.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">Jun 2025 – Jan 2026</div>
+        <div class="exp-org">ASML</div>
+        <div class="exp-loc">San Diego, CA</div>
+      </div>
+      <div>
+        <div class="exp-title">Controls & Automation Intern</div>
+        <ul class="exp-bullets">
+          <li>Reduced manual diagnostics time by 20% by building a Grafana dashboard visualizing 10+ scanning metrics and automating report parsing pipelines.</li>
+          <li>Devised and validated performance metrics for hole-detection accuracy achieving 60%+, leveraging experimental test data and ground-truth labeling for automated target inspection systems.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">Aug 2019 – May 2021</div>
+        <div class="exp-org">Bio-Inspired Mechanics & Systems Lab</div>
+        <div class="exp-loc">Texas Tech University</div>
+      </div>
+      <div>
+        <div class="exp-title">Undergraduate Research Intern</div>
+        <ul class="exp-bullets">
+          <li>Coded and implemented heuristic genetic algorithms into a Hexapod Robot using Arduino IDE.</li>
+          <li>Delivered peer-reviewed oral research presentations at three national symposia (UCLA, UMBC, TTU McNair).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">May – Aug 2020</div>
+        <div class="exp-org">REU: Robotics in the Real World</div>
+        <div class="exp-loc">Oregon State University</div>
+      </div>
+      <div>
+        <div class="exp-title">Undergraduate Research Intern</div>
+        <ul class="exp-bullets">
+          <li>Designed and conducted a human-subject study examining a haptic wearable device for object identification by blind and visually impaired users.</li>
+          <li>Assessed multiple sensor veering techniques to improve effective detection range of an ultrasonic sensing system across a 20-foot range.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Project Work</h2>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-tag">Manipulation · Physical Hardware</div>
+      <div class="project-name">Gripper Control with Tactile Sensors</div>
+      <p class="project-desc">Built a complete ROS2-based gripper system integrating tactile sensors, Dynamixel motors, and a linear actuator to execute grasps and log real-time force feedback. Validated across 30+ manipulation experiments on physical hardware.</p>
+      <div class="project-stack">Python · ROS2 · SolidWorks · Dynamixel</div>
+      <a href="https://github.com" class="project-link">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag">HRI · Underwater Systems</div>
+      <div class="project-name">Human-in-the-Loop ROV/AUV Assembly</div>
+      <p class="project-desc">Designed and ran a user study to identify preferred camera angles and feedback conditions for operators performing underwater pipe assembly with an ROV/AUV. Findings directly informed interface design for semi-autonomous manipulation in low-visibility environments.</p>
+      <div class="project-stack">Python · MATLAB · G*Power</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag">Mobile Manipulation · Field Robotics</div>
+      <div class="project-name">Fetch Robot Scavenger Hunt</div>
+      <p class="project-desc">Developed scripts to control the mobile manipulation capabilities of a Fetch Robot for real-world object detection and retrieval, deploying on physical hardware in unstructured environments.</p>
+      <div class="project-stack">Python · ROS · MoveIt</div>
+      <a href="https://github.com" class="project-link">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag">Planning · Underactuated Systems</div>
+      <div class="project-name">Optimal Path Planning</div>
+      <p class="project-desc">Collaborated with a multidisciplinary team to implement an A*-based algorithm optimizing joint stiffness and tendon tension for underactuated robotic systems.</p>
+      <div class="project-stack">Python · MATLAB</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag">Control Theory</div>
+      <div class="project-name">Impedance Controller for a 2-Link System</div>
+      <p class="project-desc">Modeled a spring-mass-damper impedance controller to analyze the effects of stiffness and damping gain tuning on system response for a 2-link robotic system.</p>
+      <div class="project-stack">MATLAB</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Publications</h2>
+  </div>
+  <div class="pub-list">
+
+    <div class="pub-item">
+      <div class="pub-badge review">In Review</div>
+      <div>
+        <div class="pub-title">Visuo-tactile feedback for semi-autonomous manipulation in unstructured environments with reduced visibility</div>
+        <div class="pub-venue">K.Y. Puente, M. Sadler, C.G. Wilson, J.R. Davidson · IEEE SMC 2026 · Full Paper</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-badge published">Published</div>
+      <div>
+        <div class="pub-title">Can novice supervisors determine successful from unsuccessful grasps from tactile sensing?</div>
+        <div class="pub-venue">K.Y. Puente, M. Sadler, C.G. Wilson, J.R. Davidson · IEEE RO-MAN 33rd · Late Breaking Report</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-badge workshop">Workshop</div>
+      <div>
+        <div class="pub-title">Design and Grasp Planning for a Reconfigurable Variable Stiffness Underwater Robotic Hand</div>
+        <div class="pub-venue">K.Y. Puente, S.J. Walker, J.R. Davidson, G.A. Hollinger · ICRA · Workshop Paper</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Skills</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-item">
+      <div class="skill-category">Languages & Software</div>
+      <ul class="skill-list">
+        <li>Python</li>
+        <li>MATLAB</li>
+        <li>ROS2 / ROS</li>
+        <li>Arduino IDE</li>
+      </ul>
+    </div>
+    <div class="skill-item">
+      <div class="skill-category">Hardware & Systems</div>
+      <ul class="skill-list">
+        <li>Dynamixel Motors</li>
+        <li>Tactile Sensing</li>
+        <li>SolidWorks / Inventor</li>
+        <li>Hardware Integration</li>
+      </ul>
+    </div>
+    <div class="skill-item">
+      <div class="skill-category">Research Methods</div>
+      <ul class="skill-list">
+        <li>Experimental Design</li>
+        <li>Human-Subject Studies</li>
+        <li>Customer Discovery</li>
+        <li>Statistical Analysis</li>
+      </ul>
+    </div>
+    <div class="skill-item">
+      <div class="skill-category">Tools & Platforms</div>
+      <ul class="skill-list">
+        <li>Grafana</li>
+        <li>MoveIt</li>
+        <li>G*Power</li>
+        <li>GitHub</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Scholarships & Awards</h2>
+  </div>
+  <div class="awards-grid">
+    <div class="award-item">Oregon State University GEM Fellowship · ASML Fellow</div>
+    <div class="award-item">McArthur High School — Valedictorian</div>
+    <div class="award-item">¡Lánzate!/Take Off! Higher Education Travel Award</div>
+    <div class="award-item">ROS Con Diversity Scholarship</div>
+    <div class="award-item">Inclusion at RSS Fellowship</div>
+    <div class="award-item">Café Bustelo® El Café Del Futuro Scholarship</div>
+    <div class="award-item">Promising Scholar Fellowship</div>
+    <div class="award-item">Houston Livestock Show & Rodeo Scholarship</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div>
+      <h2 class="contact-heading">Let's<br><em>connect.</em></h2>
+      <p style="font-size:0.9rem; color:var(--muted); line-height:1.7;">
+        I'm always open to conversations about robotics research, field deployment, and the intersection of academic systems and real-world applications. Reach out via email or LinkedIn.
+      </p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:kapuente2020@gmail.com" class="contact-link">
+        <div>
+          <div class="contact-link-label">Email</div>
+          <div class="contact-link-value">kapuente2020@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/karina-puente-2021abc/" class="contact-link" target="_blank">
+        <div>
+          <div class="contact-link-label">LinkedIn</div>
+          <div class="contact-link-value">karina-puente-2021abc</div>
+        </div>
+      </a>
+      <a href="https://puentek.wixsite.com/karinapuente21" class="contact-link" target="_blank">
+        <div>
+          <div class="contact-link-label">Current Site</div>
+          <div class="contact-link-value">puentek.wixsite.com</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Karina Puente · Robotics PhD · Oregon State University · Corvallis, OR</p>
+  <p>Updated May 2026</p>
+</footer>
+
+</body>
+</html>
